@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <rect width="32" height="32" rx="4" fill="#14243d"/>
+  <g fill="none" stroke="#f7f4ee" stroke-width="1.4">
+    <path d="M7 4v3M7 25v3M25 4v3M25 25v3M4 7h3M25 7h3M4 25h3M25 25h3"/>
+  </g>
+  <text x="16" y="21" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif"
+        font-size="13" font-weight="700" fill="#f7f4ee" letter-spacing="0.5">F</text>
+  <circle cx="22.5" cy="10.5" r="1.6" fill="#b23a3e"/>
+</svg>
