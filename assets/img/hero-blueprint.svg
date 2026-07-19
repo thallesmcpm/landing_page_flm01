@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 780" width="640" height="780" role="img"
+     aria-label="Ilustração técnica de uma obra: edifício em construção com guindaste e cotas de projeto.">
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b3050"/>
+      <stop offset="1" stop-color="#0e1a2e"/>
+    </linearGradient>
+  </defs>
+
+  <!-- fundo -->
+  <rect width="640" height="780" fill="url(#sky)"/>
+  <rect width="640" height="780" fill="url(#grid)"/>
+
+  <!-- linha do solo -->
+  <line x1="40" y1="660" x2="600" y2="660" stroke="#9fb3d6" stroke-width="1.5"/>
+  <g stroke="#9fb3d6" stroke-opacity="0.5" stroke-width="1">
+    <line x1="60" y1="660" x2="46" y2="676"/>
+    <line x1="100" y1="660" x2="86" y2="676"/>
+    <line x1="140" y1="660" x2="126" y2="676"/>
+    <line x1="180" y1="660" x2="166" y2="676"/>
+  </g>
+
+  <!-- edifício em construção: lajes e pilares -->
+  <g stroke="#c9d6ee" stroke-width="1.6" fill="none">
+    <!-- pilares -->
+    <line x1="150" y1="270" x2="150" y2="660"/>
+    <line x1="250" y1="270" x2="250" y2="660"/>
+    <line x1="350" y1="270" x2="350" y2="660"/>
+    <!-- lajes (pavimentos) -->
+    <line x1="150" y1="660" x2="350" y2="660"/>
+    <line x1="150" y1="590" x2="350" y2="590"/>
+    <line x1="150" y1="520" x2="350" y2="520"/>
+    <line x1="150" y1="450" x2="350" y2="450"/>
+    <line x1="150" y1="380" x2="350" y2="380"/>
+    <line x1="150" y1="310" x2="350" y2="310"/>
+  </g>
+
+  <!-- pavimentos concluídos (preenchidos) -->
+  <g fill="#24406a" fill-opacity="0.55">
+    <rect x="150" y="590" width="100" height="70"/>
+    <rect x="250" y="520" width="100" height="70"/>
+    <rect x="150" y="520" width="100" height="70"/>
+  </g>
+  <!-- janelas dos pavimentos concluídos -->
+  <g stroke="#7f97c4" stroke-width="1">
+    <line x1="175" y1="600" x2="175" y2="650"/>
+    <line x1="200" y1="600" x2="200" y2="650"/>
+    <line x1="225" y1="600" x2="225" y2="650"/>
+    <line x1="285" y1="530" x2="285" y2="580"/>
+    <line x1="310" y1="530" x2="310" y2="580"/>
+  </g>
+
+  <!-- topo em execução (contorno tracejado) -->
+  <g stroke="#c9d6ee" stroke-width="1.4" stroke-dasharray="5 5" fill="none" stroke-opacity="0.8">
+    <rect x="150" y="240" width="200" height="70"/>
+  </g>
+
+  <!-- guindaste (grua) -->
+  <g stroke="#e8eefb" stroke-width="1.8" fill="none">
+    <!-- mastro -->
+    <line x1="470" y1="150" x2="470" y2="660"/>
+    <line x1="500" y1="150" x2="500" y2="660"/>
+    <!-- treliça do mastro -->
+    <path d="M470 180 L500 210 M500 180 L470 210 M470 240 L500 270 M500 240 L470 270
+             M470 300 L500 330 M500 300 L470 330 M470 360 L500 390 M500 360 L470 390
+             M470 420 L500 450 M500 420 L470 450 M470 480 L500 510 M500 480 L470 510
+             M470 540 L500 570 M500 540 L470 570 M470 600 L500 630 M500 600 L470 630"
+          stroke-width="1" stroke-opacity="0.65"/>
+    <!-- lança (jib) -->
+    <line x1="485" y1="150" x2="200" y2="150"/>
+    <line x1="485" y1="150" x2="560" y2="150"/>
+    <line x1="485" y1="132" x2="200" y2="150"/>
+    <line x1="485" y1="132" x2="560" y2="150"/>
+    <line x1="200" y1="150" x2="200" y2="150"/>
+    <!-- base do jib -->
+    <path d="M485 132 L485 150" />
+  </g>
+  <!-- contrapeso -->
+  <rect x="545" y="150" width="24" height="20" fill="#24406a" stroke="#e8eefb" stroke-width="1"/>
+
+  <!-- cabo + gancho + carga (acento vermelho) -->
+  <line x1="300" y1="150" x2="300" y2="330" stroke="#b23a3e" stroke-width="1.6"/>
+  <rect x="278" y="330" width="44" height="30" fill="#b23a3e" fill-opacity="0.18" stroke="#b23a3e" stroke-width="1.4"/>
+
+  <!-- cota de altura (dimension line) -->
+  <g stroke="#9fb3d6" stroke-width="1">
+    <line x1="110" y1="240" x2="110" y2="660"/>
+    <path d="M105 246 L110 236 L115 246 Z" fill="#9fb3d6" stroke="none"/>
+    <path d="M105 654 L110 664 L115 654 Z" fill="#9fb3d6" stroke="none"/>
+  </g>
+  <text x="94" y="456" fill="#c9d6ee" font-family="'IBM Plex Mono', ui-monospace, monospace"
+        font-size="13" letter-spacing="1" transform="rotate(-90 94 456)" text-anchor="middle">CRONOGRAMA · FASE 01–04</text>
+
+  <!-- anotações mono -->
+  <g fill="#8ea4cc" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="12" letter-spacing="1">
+    <text x="150" y="228">PROJETO</text>
+    <text x="470" y="128">MONTAGEM</text>
+  </g>
+  <circle cx="150" cy="240" r="3" fill="#b23a3e"/>
+  <circle cx="485" cy="150" r="3" fill="#b23a3e"/>
+</svg>

@@ -45,10 +45,89 @@
   <body>
     <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
-    <!-- ================= TOPBAR (Etapa 1) ================= -->
+    <!-- ================= TOPBAR ================= -->
+    <header class="topbar" id="top">
+      <div class="container topbar__inner">
+        <a class="brand" href="#top" aria-label="Grupo FLM — início da página">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="24" height="24">
+              <g fill="none" stroke="currentColor" stroke-width="1.4">
+                <path d="M4 2v3M4 19v3M20 2v3M20 19v3M2 4h3M19 4h3M2 20h3M19 20h3" />
+              </g>
+              <circle cx="12" cy="12" r="2.4" fill="currentColor" />
+            </svg>
+          </span>
+          <span class="brand__name">Grupo <strong>FLM</strong></span>
+        </a>
+        <a
+          class="btn btn--outline btn--sm topbar__cta"
+          data-wa="greeting"
+          data-track="whatsapp"
+          data-location="topbar"
+          href="#"
+          target="_blank"
+          rel="noopener"
+          >Falar com um especialista</a
+        >
+      </div>
+    </header>
 
     <main id="conteudo">
-      <!-- As seções da landing page são inseridas aqui, em ordem. -->
+      <!-- ================= HERO ================= -->
+      <section class="hero">
+        <div class="container hero__inner">
+          <div class="hero__content">
+            <p class="eyebrow">Seguro Riscos de Engenharia</p>
+            <h1 class="hero__title">Proteja sua obra do primeiro dia à entrega.</h1>
+            <p class="hero__subtitle">
+              O Seguro Riscos de Engenharia ajuda a proteger construções,
+              reformas, instalações e montagens contra danos inesperados que
+              podem comprometer o cronograma e o investimento do projeto.
+            </p>
+            <div class="btn-row hero__ctas">
+              <a
+                class="btn btn--lg"
+                data-track="cta"
+                data-location="hero"
+                href="#formulario"
+                >Solicitar análise da obra</a
+              >
+              <a
+                class="btn btn--outline btn--lg"
+                data-wa="greeting"
+                data-track="whatsapp"
+                data-location="hero"
+                href="#"
+                target="_blank"
+                rel="noopener"
+                >Falar com um especialista</a
+              >
+            </div>
+            <ul class="hero__support tick-label">
+              <li>Atendimento consultivo</li>
+              <li>Cotação sem compromisso</li>
+              <li>Soluções para obras de diferentes portes</li>
+            </ul>
+          </div>
+
+          <div class="hero__media">
+            <figure class="frame">
+              <img
+                class="frame__img"
+                src="assets/img/hero-blueprint.svg"
+                alt="Ilustração técnica de uma obra em construção, com edifício, guindaste e cotas de projeto."
+                width="640"
+                height="780"
+              />
+              <figcaption class="frame__caption">
+                Espaço reservado para foto — engenheiro ou responsável técnico
+                acompanhando a obra com plantas ou tablet.
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+      <!-- As demais seções são inseridas aqui, em ordem. -->
     </main>
 
     <!-- ================= RODAPÉ (Etapa 10) ================= -->

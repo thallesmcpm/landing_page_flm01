@@ -3,3 +3,165 @@
    (topbar, hero, contexto, coberturas, projetos, benefícios, como funciona,
     diferencial, formulário, faq, cta final, rodapé)
    ========================================================================== */
+
+/* ============================ TOPBAR ============================ */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.topbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: 4.5rem;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  text-decoration: none;
+  color: var(--ink);
+}
+.brand__mark {
+  color: var(--accent);
+  display: inline-flex;
+}
+.brand__name {
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+.brand__name strong {
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+@media (max-width: 560px) {
+  .topbar__cta {
+    display: none;
+  }
+}
+
+/* ============================ HERO ============================ */
+.hero {
+  position: relative;
+  padding-block: clamp(2.5rem, 1.5rem + 5vw, 5.5rem);
+  overflow: hidden;
+}
+.hero__inner {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(2rem, 4vw, 4.5rem);
+  align-items: center;
+}
+.hero__content {
+  max-width: 34rem;
+}
+.hero__title {
+  margin-top: var(--space-5);
+  font-size: var(--h1);
+  line-height: 1.04;
+}
+.hero__subtitle {
+  margin-top: var(--space-5);
+  font-size: var(--text-lead);
+  color: var(--muted);
+  max-width: 32rem;
+}
+.hero__ctas {
+  margin-top: var(--space-6);
+}
+.hero__support {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  margin-top: var(--space-6);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--line);
+}
+.hero__support li {
+  position: relative;
+  padding-left: 1.1rem;
+}
+.hero__support li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.42em;
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+  transform: rotate(45deg);
+}
+
+/* moldura tipo prancha técnica, com marcas de registro (crop marks) */
+.hero__media {
+  position: relative;
+}
+.frame {
+  position: relative;
+  margin: 0;
+}
+.frame__img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+}
+.frame::before,
+.frame::after {
+  content: "";
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  pointer-events: none;
+}
+.frame::before {
+  top: -9px;
+  left: -9px;
+  border-top: 2px solid var(--accent);
+  border-left: 2px solid var(--accent);
+}
+.frame::after {
+  bottom: 46px;
+  right: -9px;
+  border-bottom: 2px solid var(--accent);
+  border-right: 2px solid var(--accent);
+}
+.frame__caption {
+  margin-top: var(--space-3);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  max-width: 34rem;
+}
+
+@media (max-width: 900px) {
+  .hero__inner {
+    grid-template-columns: 1fr;
+    gap: var(--space-7);
+  }
+  .hero__content {
+    max-width: 40rem;
+    order: 1;
+  }
+  .hero__media {
+    order: 2;
+    max-width: 30rem;
+  }
+  .frame::after {
+    bottom: 42px;
+  }
+  .hero__support {
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+}
