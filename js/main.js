@@ -18,6 +18,14 @@ window.FLM = window.FLM || {};
       el.setAttribute("href", greetingUrl);
     });
 
+    // Preenche o número de WhatsApp exibido (a partir de FLM.config).
+    var display = (FLM.config && FLM.config.whatsappDisplay) || "";
+    if (display) {
+      document.querySelectorAll("[data-wa-display]").forEach(function (el) {
+        el.textContent = display;
+      });
+    }
+
     // Evento de clique no WhatsApp (flutuante + CTAs de saudação).
     document.querySelectorAll('[data-track="whatsapp"]').forEach(function (el) {
       el.addEventListener("click", function () {
