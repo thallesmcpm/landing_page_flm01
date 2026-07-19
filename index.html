@@ -434,6 +434,138 @@
         </div>
       </section>
 
+      <!-- ================= FORMULÁRIO DE QUALIFICAÇÃO ================= -->
+      <section
+        class="section section--paper-2 formulario reveal"
+        id="formulario"
+        aria-labelledby="form-titulo"
+      >
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">Solicitar análise</p>
+            <h2 id="form-titulo">Conte-nos um pouco sobre a sua obra.</h2>
+            <p class="section-head__lead">
+              Com essas informações, nossa equipe poderá fazer uma avaliação
+              inicial e entrar em contato com uma orientação mais objetiva.
+            </p>
+          </div>
+
+          <form class="form" id="lead-form" novalidate>
+            <p class="form__hint tick-label">
+              Todos os campos são obrigatórios, exceto os marcados como opcional.
+            </p>
+
+            <div class="form__grid">
+              <div class="field">
+                <label class="field__label" for="nome">Nome</label>
+                <input class="field__input" id="nome" name="nome" type="text" autocomplete="name" />
+                <p class="field__error" id="err-nome" hidden></p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="empresa">Empresa</label>
+                <input class="field__input" id="empresa" name="empresa" type="text" autocomplete="organization" />
+                <p class="field__error" id="err-empresa" hidden></p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="telefone">Telefone / WhatsApp</label>
+                <input class="field__input" id="telefone" name="telefone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 99999-9999" />
+                <p class="field__error" id="err-telefone" hidden></p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="email">E-mail</label>
+                <input class="field__input" id="email" name="email" type="email" autocomplete="email" placeholder="nome@empresa.com.br" />
+                <p class="field__error" id="err-email" hidden></p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="cidade">Cidade e estado da obra</label>
+                <input class="field__input" id="cidade" name="cidade" type="text" placeholder="Cidade - UF" />
+                <p class="field__error" id="err-cidade" hidden></p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="tipoObra">Tipo de obra</label>
+                <select class="field__input" id="tipoObra" name="tipoObra">
+                  <option value="" selected disabled>Selecione</option>
+                  <option value="Residencial">Residencial</option>
+                  <option value="Comercial">Comercial</option>
+                  <option value="Industrial">Industrial</option>
+                  <option value="Reforma">Reforma</option>
+                  <option value="Instalação / Montagem">Instalação / Montagem</option>
+                  <option value="Infraestrutura">Infraestrutura</option>
+                  <option value="Outro">Outro</option>
+                </select>
+                <p class="field__error" id="err-tipoObra" hidden></p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="valor">Valor estimado do projeto</label>
+                <input class="field__input" id="valor" name="valor" type="text" inputmode="numeric" placeholder="R$ 0,00" />
+                <p class="field__error" id="err-valor" hidden></p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="jaIniciada">A obra já foi iniciada?</label>
+                <select class="field__input" id="jaIniciada" name="jaIniciada">
+                  <option value="" selected disabled>Selecione</option>
+                  <option value="Não">Não</option>
+                  <option value="Sim">Sim</option>
+                </select>
+                <p class="field__error" id="err-jaIniciada" hidden></p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="inicio">Data prevista de início</label>
+                <input class="field__input" id="inicio" name="inicio" type="date" />
+                <p class="field__error" id="err-inicio" hidden></p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="conclusao">Data prevista de conclusão</label>
+                <input class="field__input" id="conclusao" name="conclusao" type="date" />
+                <p class="field__error" id="err-conclusao" hidden></p>
+              </div>
+              <div class="field field--full">
+                <label class="field__label" for="descricao">Breve descrição do projeto</label>
+                <textarea class="field__input" id="descricao" name="descricao" rows="3" placeholder="Conte um pouco sobre a obra, os serviços e o estágio atual."></textarea>
+                <p class="field__error" id="err-descricao" hidden></p>
+              </div>
+            </div>
+
+            <div class="form__optional">
+              <p class="form__optional-label tick-label">Informações complementares (opcional)</p>
+              <div class="form__grid">
+                <div class="field">
+                  <label class="field__label" for="cnpj">CNPJ <span class="field__opt">(opcional)</span></label>
+                  <input class="field__input" id="cnpj" name="cnpj" type="text" inputmode="numeric" placeholder="00.000.000/0000-00" />
+                </div>
+                <div class="field">
+                  <label class="field__label" for="percentual">Percentual já executado <span class="field__opt">(opcional)</span></label>
+                  <input class="field__input" id="percentual" name="percentual" type="text" inputmode="numeric" placeholder="0%" />
+                </div>
+                <div class="field field--full">
+                  <label class="field__label" for="contratante">Nome do contratante <span class="field__opt">(opcional)</span></label>
+                  <input class="field__input" id="contratante" name="contratante" type="text" />
+                </div>
+                <fieldset class="field field--full docs">
+                  <legend class="field__label">Documentos disponíveis para envio <span class="field__opt">(opcional)</span></legend>
+                  <div class="docs__options">
+                    <label class="check"><input type="checkbox" name="documentos" value="Cronograma" /><span>Cronograma</span></label>
+                    <label class="check"><input type="checkbox" name="documentos" value="Contrato" /><span>Contrato</span></label>
+                    <label class="check"><input type="checkbox" name="documentos" value="Memorial descritivo" /><span>Memorial descritivo</span></label>
+                  </div>
+                </fieldset>
+              </div>
+            </div>
+
+            <div class="form__actions">
+              <button type="submit" class="btn btn--lg form__submit">
+                Solicitar análise
+              </button>
+              <p class="form__consent">
+                Ao enviar, você concorda em ser contatado pelo Grupo FLM para
+                receber informações relacionadas à sua solicitação. Consulte
+                nossa <a href="#" class="form__link">Política de Privacidade</a>.
+              </p>
+            </div>
+          </form>
+        </div>
+      </section>
+
       <!-- As demais seções são inseridas aqui, em ordem. -->
     </main>
 
@@ -459,10 +591,12 @@
       <span class="wa-float__label">Falar no WhatsApp</span>
     </a>
 
-    <!-- Scripts (namespace FLM). Ordem: config → analytics → whatsapp → main -->
+    <!-- Scripts (namespace FLM). Ordem de dependência: config primeiro, main por último -->
     <script src="js/config.js"></script>
     <script src="js/analytics.js"></script>
     <script src="js/whatsapp.js"></script>
+    <script src="js/validation.js"></script>
+    <script src="js/form.js"></script>
     <script src="js/main.js"></script>
   </body>
 </html>

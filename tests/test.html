@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Testes — FLM</title>
+    <style>
+      body {
+        font-family: ui-monospace, Consolas, monospace;
+        margin: 2rem;
+        color: #14243d;
+        background: #f7f4ee;
+      }
+      h1 {
+        font-size: 1.1rem;
+      }
+      #result {
+        font-size: 1.2rem;
+        font-weight: 700;
+        padding: 0.75rem 1rem;
+        border-radius: 4px;
+        display: inline-block;
+        margin-bottom: 1rem;
+      }
+      #result.ok {
+        background: #d8f0dc;
+        color: #12662a;
+      }
+      #result.bad {
+        background: #f6d9d9;
+        color: #8f2e31;
+      }
+      ul {
+        list-style: none;
+        padding: 0;
+        line-height: 1.7;
+      }
+      li.pass {
+        color: #2c6b38;
+      }
+      li.fail {
+        color: #b23a3e;
+        font-weight: 700;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Testes de lógica — Grupo FLM (validação + WhatsApp)</h1>
+    <div id="result">executando…</div>
+    <ul id="list"></ul>
+
+    <!-- Código sob teste (namespace FLM) -->
+    <script src="../js/config.js"></script>
+    <script src="../js/whatsapp.js"></script>
+    <script src="../js/validation.js"></script>
+
+    <!-- Harness + testes -->
+    <script>
+      (function () {
+        "use strict";
+        var R = { pass: 0, fail: 0, items: [] };
+
+        function record(name, ok, extra) {
+          if (ok) {
+            R.pass++;
+            R.items.push({ ok: true, name: name });
+          } else {
+            R.fail++;
+            R.items.push({ ok: false, name: name + (extra ? " — " + extra : "") });
+          }
+        }
+        function ok(name, cond) {
+          record(name, !!cond);
+        }
+        function eq(name, actual, expected) {
+          var pass = actual === expected;
+          record(name, pass, pass ? "" : "esperado " + JSON.stringify(expected) + ", obtido " + JSON.stringify(actual));
+        }
+        function has(name, hay, needle) {
+          record(name, typeof hay === "string" && hay.indexOf(needle) !== -1, "não contém: " + needle);
+        }
+        function hasNot(name, hay, needle) {
+          record(name, typeof hay === "string" && hay.indexOf(needle) === -1, "não deveria conter: " + needle);
+        }
+
+        function run() {
+          var V = FLM.validators;
+          var M = FLM.mask;
+
+          // ---- digits ----
+          eq("digits remove não-dígitos", FLM.digits("R$ 1.234,56"), "123456");
+          eq("digits de vazio", FLM.digits(""), "");
+
+          // ---- required ----
+          ok("required rejeita vazio", V.required("") === false);
+          ok("required rejeita só espaços", V.required("   ") === false);
+          ok("required aceita texto", V.required("Obra X") === true);
+
+          // ---- email ----
+          ok("email válido simples", V.email("joao@empresa.com") === true);
+          ok("email válido com .com.br", V.email("joao@empresa.com.br") === true);
+          ok("email sem @ é inválido", V.email("joaoempresa.com") === false);
+          ok("email sem domínio é inválido", V.email("joao@") === false);
+          ok("email sem TLD é inválido", V.email("joao@empresa") === false);
+          ok("email vazio é inválido", V.email("") === false);
+
+          // ---- phone ----
+          ok("phone celular 11 dígitos", V.phone("(11) 99999-8888") === true);
+          ok("phone fixo 10 dígitos", V.phone("(11) 3333-4444") === true);
+          ok("phone curto é inválido", V.phone("11 9999") === false);
+          ok("phone vazio é inválido", V.phone("") === false);
+
+          // ---- mask.phone ----
+          eq("mask.phone celular", M.phone("11999998888"), "(11) 99999-8888");
+          eq("mask.phone fixo", M.phone("1133334444"), "(11) 3333-4444");
+          eq("mask.phone parcial", M.phone("119"), "(11) 9");
+          eq("mask.phone limita a 11 dígitos", M.phone("11999998888777"), "(11) 99999-8888");
+
+          // ---- mask.currency (dígitos = centavos) ----
+          eq("mask.currency mil", M.currency("100000"), "R$ 1.000,00");
+          eq("mask.currency com centavos", M.currency("123456"), "R$ 1.234,56");
+          eq("mask.currency centavos pequenos", M.currency("5"), "R$ 0,05");
+          eq("mask.currency vazio", M.currency(""), "");
+
+          // ---- mask.cnpj ----
+          eq("mask.cnpj completo", M.cnpj("11222333000181"), "11.222.333/0001-81");
+          eq("mask.cnpj parcial", M.cnpj("112223"), "11.222.3");
+
+          // ---- mask.percent ----
+          eq("mask.percent normal", M.percent("50"), "50%");
+          eq("mask.percent limita a 100", M.percent("120"), "100%");
+          eq("mask.percent vazio", M.percent(""), "");
+
+          // ---- buildWhatsAppUrl ----
+          var full = {
+            nome: "João Silva",
+            empresa: "Construtora Alfa",
+            telefone: "(11) 99999-8888",
+            email: "joao@alfa.com.br",
+            cidade: "São Paulo - SP",
+            tipoObra: "Comercial",
+            valor: "R$ 2.500.000,00",
+            inicio: "2026-09-01",
+            conclusao: "2027-03-01",
+            jaIniciada: "Não",
+            descricao: "Edifício comercial de 8 pavimentos.",
+            cnpj: "11.222.333/0001-81",
+            percentual: "0%",
+            contratante: "Incorporadora Beta",
+            documentos: ["Cronograma", "Contrato"],
+          };
+          var url = FLM.buildWhatsAppUrl(full);
+          has("url aponta para wa.me + número", url, "https://wa.me/5511999999999?text=");
+          var text = decodeURIComponent(url.split("?text=")[1] || "");
+          has("mensagem tem nome", text, "João Silva");
+          has("mensagem tem empresa", text, "Construtora Alfa");
+          has("mensagem tem telefone", text, "(11) 99999-8888");
+          has("mensagem tem e-mail", text, "joao@alfa.com.br");
+          has("mensagem tem local", text, "São Paulo - SP");
+          has("mensagem tem tipo de obra", text, "Comercial");
+          has("mensagem tem valor", text, "R$ 2.500.000,00");
+          has("mensagem tem descrição", text, "Edifício comercial de 8 pavimentos.");
+          has("mensagem tem CNPJ (opcional presente)", text, "11.222.333/0001-81");
+          has("mensagem tem contratante (opcional presente)", text, "Incorporadora Beta");
+          has("mensagem lista documentos", text, "Cronograma, Contrato");
+          has("mensagem tem quebra de linha", text, "\n");
+
+          // sem opcionais: bloco complementar não aparece
+          var minimal = {
+            nome: "Maria",
+            empresa: "MEI Maria",
+            telefone: "(11) 98888-7777",
+            email: "maria@x.com",
+            cidade: "Campinas - SP",
+            tipoObra: "Reforma",
+            valor: "R$ 80.000,00",
+            inicio: "2026-08-01",
+            conclusao: "2026-10-01",
+            jaIniciada: "Sim",
+            descricao: "Reforma de loja.",
+            documentos: [],
+          };
+          var url2 = FLM.buildWhatsAppUrl(minimal);
+          var text2 = decodeURIComponent(url2.split("?text=")[1] || "");
+          has("mínimo tem nome", text2, "Maria");
+          hasNot("mínimo não tem bloco complementar", text2, "Informações complementares");
+          hasNot("mínimo não tem CNPJ", text2, "CNPJ");
+        }
+
+        var el = document.getElementById("result");
+        try {
+          run();
+        } catch (e) {
+          R.fail++;
+          R.items.push({ ok: false, name: "ERRO DE EXECUÇÃO: " + (e && e.message) });
+        }
+
+        var total = R.pass + R.fail;
+        var status = R.fail === 0 ? "GREEN" : "RED";
+        var summary = status + " " + R.pass + "/" + total;
+        el.textContent = summary + (R.fail ? " (" + R.fail + " falhando)" : " — tudo passou");
+        el.className = R.fail === 0 ? "ok" : "bad";
+        document.title = summary;
+
+        var list = document.getElementById("list");
+        R.items.forEach(function (it) {
+          var li = document.createElement("li");
+          li.className = it.ok ? "pass" : "fail";
+          li.textContent = (it.ok ? "PASS  " : "FAIL  ") + it.name;
+          list.appendChild(li);
+        });
+      })();
+    </script>
+  </body>
+</html>

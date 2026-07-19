@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Teste de integração — Formulário FLM</title>
+    <style>
+      body {
+        font-family: ui-monospace, Consolas, monospace;
+        margin: 2rem;
+        color: #14243d;
+        background: #f7f4ee;
+      }
+      #result {
+        font-size: 1.2rem;
+        font-weight: 700;
+        padding: 0.75rem 1rem;
+        border-radius: 4px;
+        display: inline-block;
+        margin-bottom: 1rem;
+      }
+      #result.ok {
+        background: #d8f0dc;
+        color: #12662a;
+      }
+      #result.bad {
+        background: #f6d9d9;
+        color: #8f2e31;
+      }
+      ul {
+        list-style: none;
+        padding: 0;
+        line-height: 1.7;
+      }
+      li.pass {
+        color: #2c6b38;
+      }
+      li.fail {
+        color: #b23a3e;
+        font-weight: 700;
+      }
+      #sandbox {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Integração do formulário → WhatsApp</h1>
+    <div id="result">executando…</div>
+    <ul id="list"></ul>
+    <div id="sandbox"></div>
+
+    <script src="../js/config.js"></script>
+    <script src="../js/analytics.js"></script>
+    <script src="../js/whatsapp.js"></script>
+    <script src="../js/validation.js"></script>
+    <script src="../js/form.js"></script>
+
+    <script>
+      (function () {
+        "use strict";
+        var R = { pass: 0, fail: 0, items: [] };
+        function rec(name, ok, extra) {
+          if (ok) {
+            R.pass++;
+            R.items.push({ ok: true, name: name });
+          } else {
+            R.fail++;
+            R.items.push({ ok: false, name: name + (extra ? " — " + extra : "") });
+          }
+        }
+
+        function finish() {
+          var total = R.pass + R.fail;
+          var status = R.fail === 0 ? "GREEN" : "RED";
+          var el = document.getElementById("result");
+          el.textContent = status + " " + R.pass + "/" + total + (R.fail ? " (" + R.fail + " falhando)" : " — tudo passou");
+          el.className = R.fail === 0 ? "ok" : "bad";
+          document.title = status + " " + R.pass + "/" + total;
+          var list = document.getElementById("list");
+          R.items.forEach(function (it) {
+            var li = document.createElement("li");
+            li.className = it.ok ? "pass" : "fail";
+            li.textContent = (it.ok ? "PASS  " : "FAIL  ") + it.name;
+            list.appendChild(li);
+          });
+        }
+
+        function byId(id) {
+          return document.getElementById(id);
+        }
+
+        fetch("../index.html")
+          .then(function (r) {
+            return r.text();
+          })
+          .then(function (html) {
+            var doc = new DOMParser().parseFromString(html, "text/html");
+            var form = doc.getElementById("lead-form");
+            rec("formulário existe no index.html", !!form);
+            if (!form) return finish();
+
+            document.getElementById("sandbox").appendChild(document.importNode(form, true));
+            FLM.initForm();
+
+            // stub de window.open para capturar a URL
+            var opened = null;
+            window.open = function (u) {
+              opened = u;
+              return null;
+            };
+            // sanity check do stub
+            window.open("__probe__");
+            rec("stub de window.open funciona", opened === "__probe__");
+            opened = null;
+
+            function visibleErrors() {
+              var ids = ["nome","empresa","telefone","email","cidade","tipoObra","valor","jaIniciada","inicio","conclusao","descricao"];
+              return ids.filter(function (id) {
+                var e = byId("err-" + id);
+                return e && e.hidden === false;
+              });
+            }
+
+            var f = byId("lead-form");
+
+            // --- Caso 1: submit vazio deve bloquear e mostrar erro ---
+            f.dispatchEvent(new Event("submit", { cancelable: true, bubbles: true }));
+            rec("submit vazio não abre o WhatsApp", opened === null);
+            rec("submit vazio mostra erro no nome", byId("err-nome") && byId("err-nome").hidden === false);
+            rec("submit vazio marca campo inválido", byId("nome").getAttribute("aria-invalid") === "true");
+
+            // --- Caso 2: e-mail inválido é barrado ---
+            function set(id, val) {
+              var el = byId(id);
+              el.value = val;
+            }
+            set("nome", "Ana Teste");
+            set("empresa", "Construtora Teste");
+            set("telefone", "(11) 98888-7777");
+            set("email", "email-invalido");
+            set("cidade", "Santos - SP");
+            set("tipoObra", "Comercial");
+            set("valor", "R$ 500.000,00");
+            set("jaIniciada", "Não");
+            set("inicio", "2026-09-01");
+            set("conclusao", "2027-01-01");
+            set("descricao", "Obra de teste.");
+            opened = null;
+            f.dispatchEvent(new Event("submit", { cancelable: true, bubbles: true }));
+            rec("e-mail inválido bloqueia envio", opened === null);
+            rec("e-mail inválido mostra erro", byId("err-email") && byId("err-email").hidden === false);
+
+            // --- Caso 3: dados válidos abrem o WhatsApp com a mensagem ---
+            set("email", "ana@teste.com.br");
+            byId("cnpj").value = "11.222.333/0001-81";
+            var chk = f.querySelector('input[name="documentos"][value="Cronograma"]');
+            if (chk) chk.checked = true;
+            opened = null;
+            f.dispatchEvent(new Event("submit", { cancelable: true, bubbles: true }));
+            rec(
+              "dados válidos abrem o WhatsApp",
+              typeof opened === "string" && opened.indexOf("https://wa.me/") === 0,
+              "opened=" + JSON.stringify(opened) + " erros=" + JSON.stringify(visibleErrors())
+            );
+            var text = opened ? decodeURIComponent(opened.split("?text=")[1] || "") : "";
+            rec("mensagem contém o nome", text.indexOf("Ana Teste") !== -1);
+            rec("mensagem contém tipo de obra", text.indexOf("Tipo de obra: Comercial") !== -1);
+            rec("mensagem contém CNPJ opcional", text.indexOf("11.222.333/0001-81") !== -1);
+            rec("mensagem lista documento marcado", text.indexOf("Cronograma") !== -1);
+
+            finish();
+          })
+          .catch(function (e) {
+            rec("carregou index.html via fetch", false, e && e.message);
+            finish();
+          });
+      })();
+    </script>
+  </body>
+</html>
