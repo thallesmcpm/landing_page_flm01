@@ -313,19 +313,19 @@ button {
   }
 }
 
-/* ---- Reveal on scroll ---- */
-.reveal {
+/* ---- Reveal on scroll (só quando JS está ativo; sem JS o conteúdo aparece) ---- */
+.js .reveal {
   opacity: 0;
   transform: translateY(18px);
   transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
   will-change: opacity, transform;
 }
-.reveal.is-visible {
+.js .reveal.is-visible {
   opacity: 1;
   transform: none;
 }
 @media (prefers-reduced-motion: reduce) {
-  .reveal {
+  .js .reveal {
     opacity: 1;
     transform: none;
     transition: none;
