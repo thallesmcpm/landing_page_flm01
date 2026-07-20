@@ -129,7 +129,7 @@
   border-left: 2px solid var(--accent);
 }
 .frame::after {
-  bottom: 46px;
+  bottom: -9px;
   right: -9px;
   border-bottom: 2px solid var(--accent);
   border-right: 2px solid var(--accent);
@@ -158,7 +158,7 @@
     max-width: 30rem;
   }
   .frame::after {
-    bottom: 42px;
+    bottom: -9px;
   }
   .hero__support {
     flex-direction: column;
@@ -530,6 +530,13 @@ select.field__input {
   background-position: right 0.75rem center;
   background-size: 1.1rem;
   padding-right: 2.4rem;
+}
+/* Enquanto o placeholder ("Obrigatório") estiver selecionado, esmaece como um placeholder */
+select.field__input:has(option[value=""]:checked) {
+  color: #9aa2ad;
+}
+select.field__input option {
+  color: var(--ink);
 }
 textarea.field__input {
   resize: vertical;
