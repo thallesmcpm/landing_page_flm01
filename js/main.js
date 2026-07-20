@@ -74,6 +74,22 @@ window.FLM = window.FLM || {};
     });
   }
 
+  /* ---- Header transparente sobre o hero ---- */
+  function initHeader() {
+    var header = document.querySelector(".topbar");
+    var hero = document.querySelector(".hero");
+    if (!header || !hero) return;
+    header.classList.add("is-hero");
+    if (!("IntersectionObserver" in window)) return;
+    var io = new IntersectionObserver(
+      function (entries) {
+        header.classList.toggle("is-hero", entries[0].isIntersecting);
+      },
+      { threshold: 0, rootMargin: "-72px 0px 0px 0px" }
+    );
+    io.observe(hero);
+  }
+
   /* ---- Ano no rodapé ---- */
   function initYear() {
     var y = document.querySelector("[data-year]");
@@ -84,6 +100,7 @@ window.FLM = window.FLM || {};
     FLM.initGTM();
     initConversions();
     initReveal();
+    initHeader();
     initYear();
     if (typeof FLM.initForm === "function") {
       FLM.initForm();

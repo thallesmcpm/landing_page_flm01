@@ -63,6 +63,31 @@
           </span>
           <span class="brand__name">Grupo <strong>FLM</strong></span>
         </a>
+        <nav class="topbar__nav" aria-label="Navegação da página">
+          <a class="btn btn--outline btn--sm topbar__link" href="#quem-somos">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="8" r="3.2" />
+              <path d="M5.5 20a6.5 6.5 0 0 1 13 0" />
+            </svg>
+            <span>Quem somos</span>
+          </a>
+          <a class="btn btn--outline btn--sm topbar__link" href="#formulario" data-track="cta" data-location="header-nav">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="6" y="4" width="12" height="17" rx="2" />
+              <path d="M9 4.5h6V7H9z" />
+              <path d="M9.3 13l2 2 3.4-4" />
+            </svg>
+            <span>Solicitar análise</span>
+          </a>
+          <a class="btn btn--outline btn--sm topbar__link" href="#duvidas">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M9.4 9.4a2.7 2.7 0 0 1 5.2 1c0 1.8-2.6 2-2.6 3.6" />
+              <circle cx="12" cy="17.4" r="0.85" fill="currentColor" stroke="none" />
+            </svg>
+            <span>Dúvidas</span>
+          </a>
+        </nav>
         <a
           class="btn btn--outline btn--sm topbar__cta"
           data-wa="greeting"
@@ -79,6 +104,13 @@
     <main id="conteudo">
       <!-- ================= HERO ================= -->
       <section class="hero">
+        <img
+          class="hero__bg"
+          src="assets/img/hero.jpg"
+          alt="Engenheiro com capacete e colete de segurança acompanhando uma obra em construção, utilizando um tablet."
+          onerror="this.onerror=null;this.src='assets/img/hero-blueprint.svg';"
+        />
+        <div class="hero__scrim" aria-hidden="true"></div>
         <div class="container hero__inner">
           <div class="hero__content">
             <p class="eyebrow">Seguro Riscos de Engenharia</p>
@@ -112,19 +144,6 @@
               <li>Cotação sem compromisso</li>
               <li>Soluções para obras de diferentes portes</li>
             </ul>
-          </div>
-
-          <div class="hero__media">
-            <figure class="frame">
-              <img
-                class="frame__img"
-                src="assets/img/hero.jpg"
-                alt="Engenheiro com capacete e colete de segurança acompanhando uma obra em construção, utilizando um tablet."
-                width="1600"
-                height="900"
-                onerror="this.onerror=null;this.src='assets/img/hero-blueprint.svg';"
-              />
-            </figure>
           </div>
         </div>
       </section>
@@ -400,6 +419,7 @@
       <section
         class="section section--ink diferencial reveal"
         aria-labelledby="diferencial-titulo"
+        id="quem-somos"
       >
         <div class="container diferencial__inner">
           <div class="diferencial__head">
@@ -560,7 +580,7 @@
       </section>
 
       <!-- ================= PERGUNTAS FREQUENTES ================= -->
-      <section class="section faq reveal" aria-labelledby="faq-titulo">
+      <section class="section faq reveal" aria-labelledby="faq-titulo" id="duvidas">
         <div class="container">
           <div class="section-head">
             <p class="eyebrow">Dúvidas frequentes</p>

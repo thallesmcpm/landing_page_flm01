@@ -63,16 +63,16 @@
 
 :root {
   /* ---- Cores ---- */
-  --paper: #f7f4ee;        /* off-white quente (base) */
-  --paper-2: #efebe3;      /* superfície alternada */
-  --paper-3: #e7e2d8;      /* borda/preenchimento sutil sobre paper */
+  --paper: #eef1f5;        /* off-white frio "papel de projeto" (base) */
+  --paper-2: #e3e8f0;      /* superfície alternada */
+  --paper-3: #d5dde8;      /* borda/preenchimento sutil sobre paper */
   --ink: #14243d;          /* navy predominante */
   --ink-2: #1e3251;        /* superfície navy mais clara */
   --ink-3: #0e1a2e;        /* navy profundo (fundos) */
   --accent: #b23a3e;       /* vermelho — só CTA/destaque */
   --accent-ink: #8f2e31;   /* vermelho hover */
   --accent-soft: #f0dcda;  /* vermelho lavado (fundos de aviso) */
-  --line: #c7ccd4;         /* hairline sobre paper */
+  --line: #c1cad7;         /* hairline sobre paper */
   --line-ink: #33456180;   /* hairline sobre navy */
   --muted: #5a6472;        /* texto secundário sobre paper */
   --muted-ink: #a9b6cc;    /* texto secundário sobre navy */
